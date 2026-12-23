@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build && mkdir -p dist && cp -r index.html style.css app.js fonts images dist/",
+  "outputDirectory": "dist"
+}
