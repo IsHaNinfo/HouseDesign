@@ -1,0 +1,16 @@
+{
+  "name": "home-design-3d",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=app.js",
+    "dev": "esbuild src/main.js --bundle --format=iife --outfile=app.js --servedir=. --serve=5173"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

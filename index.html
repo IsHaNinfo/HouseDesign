@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our new house in 3D</title>
+<meta name="description" content="Walk around a two-storey, four-bedroom house in 3D, try colours and add design ideas before building.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="name" href="#top">Our new house</a><nav aria-label="Page"><a href="#plans">Floor plans</a><a href="#ideas">Ideas</a><a href="#gallery">Pictures</a><a href="#before">Before you build</a></nav></header>
+
+<main id="top">
+<section class="studio" aria-label="3D model">
+  <div id="stage">
+    <canvas id="view" tabindex="0" aria-label="3D model of the house. Drag to turn it. When walking inside, use the arrow keys."></canvas>
+    <div id="labels"></div>
+    <img class="fallback" src="images/5.jpg" alt="The house from the road">
+    <div class="title"><h1>Four bedrooms, two floors, one red roof</h1><p>Drag to turn the house, or walk inside.</p></div>
+    <div class="walkbar"><p><b id="where"></b> <span id="where-size"></span></p><button type="button" id="leave" class="btn">Go outside</button></div>
+    <div id="pad" aria-label="Walk"><button type="button" data-key="w" aria-label="Walk forward">▲</button><button type="button" data-key="ArrowLeft" aria-label="Turn left">◀</button><button type="button" data-key="s" aria-label="Walk back">▼</button><button type="button" data-key="ArrowRight" aria-label="Turn right">▶</button></div>
+    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+  </div>
+  <aside aria-label="Design controls">
+    <fieldset><legend>Look from</legend><div class="chips"><button type="button" data-view="corner">Corner</button><button type="button" data-view="front">Front</button><button type="button" data-view="south">Side</button><button type="button" data-view="rear">Back</button><button type="button" data-view="top">Above</button></div></fieldset>
+    <fieldset><legend>Look inside</legend><div class="chips"><button type="button" data-view="ground">Ground floor</button><button type="button" data-view="first">First floor</button><button type="button" id="walkin" class="go">Walk inside</button></div></fieldset>
+    <fieldset><legend>Your land</legend><div class="chips"><button type="button" data-view="area" class="go">See the area</button><button type="button" data-place="land">Real land</button><button type="button" data-place="garden">Garden setting</button></div><label class="row check"><input type="checkbox" id="house"> Show the house on the plot</label><p class="hint">Road, neighbours and trees are placed from satellite pictures. Slopes and building heights are not known, so the ground is flat.</p></fieldset>
+    <fieldset><legend>Sunlight <output id="clock"></output></legend><input type="range" id="hour" min="6" max="19.5" step="0.25" aria-label="Time of day"><label class="row">Time of year <select id="season"><option value="0">March or September</option><option value="1">June</option><option value="-1">December</option></select></label></fieldset>
+    <fieldset><legend>Style</legend><div id="styles"></div></fieldset>
+    <fieldset class="sw"><legend>Colours</legend><div><span>Walls</span><div id="sw-wall"></div></div><div><span>Roof</span><div id="sw-roof"></div></div><div><span>Windows</span><div id="sw-frame"></div></div><div><span>Columns</span><div id="sw-accent"></div></div></fieldset>
+    <fieldset><legend>Feature wall</legend><div class="chips"><button type="button" data-feature="stone">Stone</button><button type="button" data-feature="timber">Timber</button><button type="button" data-feature="brick">Brick</button><button type="button" data-feature="plain">Plain</button></div></fieldset>
+    <fieldset><legend>Add ideas</legend><div class="chips" id="idea-toggles"></div><label class="row check"><input type="checkbox" id="car"> Car in the porch</label></fieldset>
+    <div class="end"><button type="button" class="btn" id="shot">Save picture</button><button type="button" class="plainbtn" id="reset">Start again</button></div>
+  </aside>
+</section>
+
+<section id="plans"><div class="wrap">
+  <h2>Floor plans</h2><p class="lead">Click any room to stand inside it in the 3D model. The road is at the bottom of each plan.</p>
+  <div class="floor"><div id="plan-g"></div><div><h3>Ground floor <span>1,339.75 sq ft</span></h3><ul class="rooms" id="rooms-0"></ul></div></div>
+  <div class="floor flip"><div id="plan-f"></div><div><h3>First floor <span>629.20 sq ft</span></h3><ul class="rooms" id="rooms-1"></ul></div></div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+  <h2>Ideas for this house</h2><p class="lead">Each one comes from something in your plan. Add it to the model to see how it looks.</p>
+  <ul id="idea-list"></ul>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2>Designer’s pictures</h2>
+  <div id="photos">
+    <button type="button"><img src="images/1.jpg" loading="lazy" alt="Front, from the road"></button>
+    <button type="button"><img src="images/5.jpg" loading="lazy" alt="Front corner, with the verandah and car porch"></button>
+    <button type="button"><img src="images/2.jpg" loading="lazy" alt="South side, with the dining room doors"></button>
+    <button type="button"><img src="images/3.jpg" loading="lazy" alt="Back, with the bedroom balcony"></button>
+    <button type="button"><img src="images/4.jpg" loading="lazy" alt="North side and front terrace"></button>
+  </div>
+</div></section>
+
+<section id="before"><div class="wrap two">
+  <div><h2>Before you build</h2><p class="lead">Points in the drawings to settle with the designer.</p>
+    <dl>
+      <dt>Stair steps are uneven</dt><dd>The landing is at 4'-7" and the first floor at 10'-5". Counting the steps drawn, the lower flight rises about 5 inches a step and the upper about 7. Steps should all match, because a change partway up is easy to trip on.</dd>
+      <dt>Window heights do not match</dt><dd>The schedule lists W1 and W2 as 6 ft high. The sections show them about 5 ft high. Agree on one before ordering.</dd>
+      <dt>Kitchen names may be swapped</dt><dd>The large kitchen open to the dining room is labelled “wet”, and the small one with the outside door is labelled “dry”. Smoky cooking usually goes in the one with the outside door.</dd>
+      <dt>Shade for the west side</dt><dd>All four bedrooms face the afternoon sun. Decide on shading early, while it can still be built into the balcony and window openings.</dd>
+    </dl></div>
+  <div class="cost"><h3>Rough building cost</h3><p>Enter the price per square foot your builder quotes.</p>
+    <label for="rate">Price per sq ft (Rs.)</label><input id="rate" type="number" min="0" step="100" inputmode="numeric">
+    <table><tbody><tr><th scope="row">Ground floor, 1,339.75 sq ft</th><td id="c-g">–</td></tr><tr><th scope="row">First floor, 629.20 sq ft</th><td id="c-f">–</td></tr><tr class="sum"><th scope="row">Whole house, 1,968.95 sq ft</th><td id="c-t">–</td></tr></tbody></table>
+    <p class="note">Area times price only. Boundary walls, paving and the extra ideas are not included.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>House design by S.A Homes &amp; Building Constructions (Pvt) Ltd. <a href="tel:+94713102102">071 3 102 102</a> <a href="tel:+94710102102">071 0 102 102</a></p><p>The 3D model was measured from the plan drawing. Use the approved drawings for construction.</p></div></footer>
+
+<dialog id="lightbox" aria-label="Picture"><img alt=""><div><button type="button" id="lb-prev">Previous</button><p></p><button type="button" id="lb-next">Next</button><button type="button" id="lb-close">Close</button></div></dialog>
+<script src="app.js"></script>
+</body></html>
